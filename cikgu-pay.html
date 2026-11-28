@@ -1588,9 +1588,10 @@ $('#familyList').addEventListener('input', e => {
   box.querySelector('.famex').innerHTML = famExample(f);
 });
 $('#familyList').addEventListener('click', async e => {
-  const act = e.target.dataset.act; if (!act) return;
+  // only the ✕ and Unlink buttons: clicking the "Add a child" list must not redraw the box (that closed the list straight away)
+  const act = e.target.closest('button[data-act]')?.dataset.act; if (act !== 'famOut' && act !== 'famRemove') return;
   const i = +e.target.closest('.fam').dataset.i, f = S.families[i];
-  if (act === 'famOut') f.members = f.members.filter(id => id !== e.target.dataset.sid);
+  if (act === 'famOut') f.members = f.members.filter(id => id !== e.target.closest('button').dataset.sid);
   if (act === 'famRemove') {
     if (famMembers(f).length && !await ask('Unlink these siblings?', 'From now on each child gets their own invoice. Invoices you already made stay as they are.', 'Unlink', true)) return;
     S.families.splice(i, 1);

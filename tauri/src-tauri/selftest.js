@@ -125,10 +125,18 @@
       $('#addFamily').click();
       const famPick = async name => { const sel = document.querySelector('#familyList .fam:last-child select[data-act=famAdd]');
         sel.value = S.students.find(x => x.name === name).id; sel.dispatchEvent(new Event('change', { bubbles: true })); await sleep(80); };
+      // clicking the "Add a child" list must leave it in place (it used to be redrawn, so the list closed at once)
+      const famSel = document.querySelector('#familyList .fam:last-child select[data-act=famAdd]');
+      for (const type of ['mousedown', 'mouseup', 'click']) famSel.dispatchEvent(new MouseEvent(type, { bubbles: true }));
+      await sleep(50);
+      const famListStays = document.contains(famSel);
       await famPick('Student D'); await famPick('Student E');
-      const fam = { billingDialog: $('#modal').hidden ? null : $('#dlgTitle').textContent };
+      const fam = { listStaysOpen: famListStays, billingDialog: $('#modal').hidden ? null : $('#dlgTitle').textContent };
       document.querySelector('#dlgBtns .primary')?.click(); await sleep(80);     // "Change and add"
       const famObj = S.families[S.families.length - 1];
+      document.querySelector('#familyList .fam:last-child span.kidchip:last-of-type button[data-act=famOut]').click(); await sleep(50);
+      fam.takeOut = famMembers(famObj).length === 1;
+      await famPick('Student E');
       fam.members = famMembers(famObj).map(x => x.name + ':' + x.plan);
       fam.tasks = homeTasks().filter(t => /Student [DE]/.test(t.st.name)).map(t => t.st.name);
       const d5 = createDoc(famObj.id, 'end', '2026-06');
@@ -149,7 +157,7 @@
       fam.next = { seq: d6.seq, lastPayRef: d6.lastPayRef, parts: d6.parts.length };
       S.invoices.splice(S.invoices.indexOf(d6), 1); S.draft = null;
       out.family = fam;
-      if (!(fam.billingDialog && fam.members.join() === 'Student D:end,Student E:end' && fam.tasks.length === 1 && fam.total === 640
+      if (!(fam.listStaysOpen && fam.takeOut && fam.billingDialog && fam.members.join() === 'Student D:end,Student E:end' && fam.tasks.length === 1 && fam.total === 640
             && fam.invNo === '062026/TSDTSE' && fam.file === 'Dee_Eee_062026 - Invoice 01' && Object.values(fam.paper).every(Boolean)
             && fam.wa.includes('Student D & Student E') && fam.wa.includes('RM 640') && fam.status.startsWith('Paid')
             && fam.next.seq === 2 && fam.next.lastPayRef === '062026/TSDTSE'))
