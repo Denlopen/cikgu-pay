@@ -288,7 +288,7 @@ kbd { font:600 12px var(--font); border:1px solid var(--border); border-bottom-w
 .tt .g { display:grid; grid-template-columns:38px repeat(7, minmax(0,1fr)); gap:4px; }
 .tt .dh { font-size:11.5px; font-weight:700; color:var(--muted); text-align:center; padding-bottom:3px; }
 .tt .wk { font-size:11.5px; color:var(--faint); font-weight:600; align-self:center; font-variant-numeric:tabular-nums; }
-.tt .c { height:clamp(34px, 4.8vh, 44px); border:none; border-radius:7px; min-height:0; padding:4px 7px; font-size:11.5px; font-weight:500; line-height:1.15;
+.tt .c { height:clamp(42px, 5.4vh, 46px); border:none; border-radius:7px; min-height:0; padding:4px 7px; font-size:11.5px; font-weight:500; line-height:1.15;
   display:flex; flex-direction:column; justify-content:space-between; align-items:flex-start; text-align:left; color:var(--faint); background:var(--surface-2); overflow:hidden; }
 .tt .c.c1 { background:var(--s1); color:var(--s1i); } .tt .c.c2 { background:var(--s2); color:var(--s2i); } .tt .c.c3 { background:var(--s3); color:var(--s3i); }
 .tt .c.c4 { background:var(--s4); color:var(--s4i); } .tt .c.c5 { background:var(--s5); color:var(--s5i); } .tt .c.c6 { background:var(--s6); color:var(--s6i); }
@@ -305,17 +305,18 @@ kbd { font:600 12px var(--font); border:1px solid var(--border); border-bottom-w
 /* lessons and slots: one quiet line each; fields look like text until pointed at */
 .lines { margin-top:2px; }
 .line { position:relative; border-bottom:1px solid var(--line); padding:5px 0; }
-.line .f, .line .more { display:grid; grid-template-columns:150px 128px minmax(0,1fr) 60px 36px; gap:6px; align-items:center; }
+.line .f, .line .more { display:grid; grid-template-columns:122px 130px minmax(0,1fr) 44px 32px; gap:4px; align-items:center; }
 .line input { min-height:38px; border-color:transparent; background:transparent; padding:6px 8px; }
 .line:hover input:not(:focus) { border-color:var(--border-soft); }
 .line input:focus { background:var(--input-bg); }
 .line input[data-f=date], .line input[data-f=movedDate] { font-weight:600; font-variant-numeric:tabular-nums; }
-.line input[data-f=subject], .line input[data-mf=subject] { font-weight:700; border-radius:8px; field-sizing:content; min-width:5.5em; max-width:100%; justify-self:start; }
+.line input[data-f=subject], .line input[data-mf=subject] { font-weight:700; border-radius:8px; padding-inline:7px; field-sizing:content; min-width:5em; max-width:100%; justify-self:start; }
 .line input.c1 { background:var(--s1); color:var(--s1i); } .line input.c2 { background:var(--s2); color:var(--s2i); } .line input.c3 { background:var(--s3); color:var(--s3i); }
 .line input.c4 { background:var(--s4); color:var(--s4i); } .line input.c5 { background:var(--s5); color:var(--s5i); } .line input.c6 { background:var(--s6); color:var(--s6i); }
 .line input.c7 { background:var(--s7); color:var(--s7i); }
 .line input[class^="c"]:not(.c0):focus { box-shadow:inset 0 0 0 40px color-mix(in srgb, var(--input-bg) 35%, transparent); }
 .line input[data-f=sessions] { text-align:center; color:var(--muted); }
+.line input[list]:not(:focus)::-webkit-calendar-picker-indicator { display:none; }
 .line .more::before { content:"also"; grid-column:1; text-align:right; padding-right:8px; font-size:12.5px; color:var(--faint); }
 .line .more input[data-mf=subject] { grid-column:2; } .line .more input[data-mf=topic] { grid-column:3 / span 2; }
 .line .warn { grid-column:1 / -1; font-size:13px; color:var(--danger); padding:0 8px 4px; }
@@ -354,7 +355,7 @@ kbd { font:600 12px var(--font); border:1px solid var(--border); border-bottom-w
 .fname { display:flex; justify-content:center; align-items:center; gap:4px 10px; flex-wrap:wrap; }
 /* reading the invoice at full size */
 .paperzoom { position:fixed; inset:0; z-index:42; background:rgba(15,22,36,.62); display:flex; flex-direction:column; align-items:center; overflow:auto; padding:0 20px 40px; }
-.paperzoom .pzbar { position:sticky; top:0; z-index:1; width:min(860px, 100%); display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 0 12px; color:#fff; font-weight:600; }
+.paperzoom .pzbar { position:sticky; top:0; z-index:1; width:min(860px, 100%); display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 16px; margin-bottom:14px; background:#1f2738; border-radius:0 0 12px 12px; box-shadow:0 6px 18px rgba(0,0,0,.25); color:#fff; font-weight:600; }
 .paperzoom .pzbar button { background:var(--surface); color:var(--text); }
 .paperzoom .paper { flex:none; cursor:zoom-out; }
 #paperPrintBtn { align-self:center; }
