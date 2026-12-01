@@ -1,0 +1,290 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T09:45:00Z",
+  "title": "Design System: Cikgu Pay",
+  "extensions": {
+    "colorMeta": {
+      "accent": {
+        "role": "primary",
+        "displayName": "Blue Accent",
+        "canonical": "#2f5bd3",
+        "tonalRamp": ["#1e3f86", "#244bb8", "#2f5bd3", "#5a82e0", "#85aaed", "#9db4ee", "#c5d8f7", "#e8eefc"]
+      },
+      "danger": {
+        "role": "semantic",
+        "displayName": "Red Danger",
+        "canonical": "#c0352b",
+        "tonalRamp": ["#7a221a", "#943028", "#c0352b", "#cc5e54", "#d7877e", "#e1b0a8", "#ebd9d2", "#fdecea"]
+      },
+      "ok": {
+        "role": "semantic",
+        "displayName": "Green Success",
+        "canonical": "#22805a",
+        "tonalRamp": ["#144d35", "#1a6647", "#22805a", "#449b73", "#66b58b", "#88d0a3", "#aaeabb", "#e3f4ec"]
+      },
+      "warn": {
+        "role": "semantic",
+        "displayName": "Amber Warning",
+        "canonical": "#e29a2f",
+        "tonalRamp": ["#8b6219", "#a87522", "#e29a2f", "#eaaa55", "#ebc17c", "#f3d8a3", "#faf0ca", "#fdf3e1"]
+      },
+      "bg": {
+        "role": "neutral",
+        "displayName": "Cool Paper",
+        "canonical": "#f6f8fb",
+        "tonalRamp": ["#dce0e8", "#e4e7ed", "#eef2f7", "#e8ecf2", "#eef1f5", "#f2f5f9", "#f6f8fb", "#fafcfe"]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Deep Navy Ink",
+        "canonical": "#1f2a3d",
+        "tonalRamp": ["#1f2a3d", "#3d4656", "#56627a", "#69748a", "#8b95a7", "#a7b0c0", "#c3c9d4", "#dde2ea"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Editor page titles (30px, weight 700)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles (18px)."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Main content, inputs (15px, line-height 1.45)."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Input field labels (13px, weight 600)."
+      },
+      "subject-block": {
+        "displayName": "Subject Block",
+        "purpose": "Subject codes, timetable cells (12px, weight 800, letter-spacing .04em)."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow",
+        "value": "0 1px 2px rgba(31,42,61,.06)",
+        "purpose": "Active settings nav button. Lightest elevation."
+      },
+      {
+        "name": "lift",
+        "value": "0 10px 30px rgba(31,42,61,.14)",
+        "purpose": "Welcome card, dialogs, menus, toasts, expanded student card."
+      },
+      {
+        "name": "paper-shadow",
+        "value": "0 10px 28px rgba(31,42,61,.14)",
+        "purpose": "The A4 invoice preview only."
+      },
+      {
+        "name": "shadow-dark",
+        "value": "0 1px 3px rgba(0,0,0,.25)",
+        "purpose": "Dark theme active nav. Higher density than classic."
+      },
+      {
+        "name": "lift-dark",
+        "value": "0 12px 32px rgba(0,0,0,.4)",
+        "purpose": "Dark theme dialogs/menus. Highest density."
+      },
+      {
+        "name": "paper-shadow-dark",
+        "value": "0 6px 28px rgba(0,0,0,.45)",
+        "purpose": "Dark theme invoice preview."
+      },
+      {
+        "name": "lift-latte",
+        "value": "0 10px 28px rgba(76,79,105,.2)",
+        "purpose": "Latte theme lift override. Lighter than mocha."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-standard",
+        "value": "cubic-bezier(.2,.8,.2,1)",
+        "purpose": "Default easing for all state transitions and list animations. Fast start, gentle stop."
+      },
+      {
+        "name": "ease-bounce",
+        "value": "cubic-bezier(.34,1.56,.64,1)",
+        "purpose": "Slight overshoot easing for status pops, save PDF button celebration, theme switch reveal."
+      },
+      {
+        "name": "move",
+        "value": "340ms",
+        "purpose": "Duration for list-item reposition (FLIP translate)."
+      },
+      {
+        "name": "enter",
+        "value": "280ms",
+        "purpose": "Duration for list-item entrance (fade + slide up)."
+      },
+      {
+        "name": "exit",
+        "value": "220ms",
+        "purpose": "Duration for list-item exit ghost fade-out."
+      },
+      {
+        "name": "page",
+        "value": "460ms",
+        "purpose": "Duration for invoice preview page turn."
+      },
+      {
+        "name": "theme-switch",
+        "value": "560ms",
+        "purpose": "View Transition API circle-reveal for theme switch."
+      },
+      {
+        "name": "app-intro",
+        "value": "460ms",
+        "purpose": "App-open staggered fade-and-rise. 40ms base + 70ms per element (max 6)."
+      },
+      {
+        "name": "lit-flash",
+        "value": "1600ms",
+        "purpose": "Input field accent-soft flash on edit. Ease-out."
+      },
+      {
+        "name": "total-count",
+        "value": "420ms",
+        "purpose": "Numeric counter animation for the total display. Scale bounce + accent colour flash."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "desktop",
+        "value": "1080px",
+        "purpose": "Above: 236px rail + fluid editor. Below: rail collapses to horizontal top bar."
+      },
+      {
+        "name": "aside-min",
+        "value": "400px",
+        "purpose": "Minimum right-side invoice preview width."
+      },
+      {
+        "name": "aside-max",
+        "value": "640px",
+        "purpose": "Maximum right-side invoice preview width."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main action button with accent fill. Used for Save PDF, big action buttons.",
+      "html": "<button class=\"ds-btn-primary\">Save PDF</button>",
+      "css": ".ds-btn-primary { background: #2f5bd3; color: #fff; padding: 8px 14px; border: 1px solid #2f5bd3; border-radius: 9px; min-height: 38px; cursor: pointer; font-family: 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif; font-size: 15px; font-weight: 500; transition: background-color 0.15s; } .ds-btn-primary:hover { background: #244bb8; } .ds-btn-primary:focus-visible { outline: 2px solid #9db4ee; outline-offset: 2px; } .ds-btn-big { min-height: 48px; padding: 12px 20px; border-radius: 11px; }"
+    },
+    {
+      "name": "Card / Container",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Standard container with soft border and rounded corners. Used throughout the app for grouping content.",
+      "html": "<div class=\"ds-card\"><div class=\"ds-card-header\">Student A</div><div class=\"ds-card-body\">Year 10 — RM 600</div></div>",
+      "css": ".ds-card { background: #fff; border: 1px solid #e0e5ed; border-radius: 14px; padding: 18px 20px 20px; transition: border-color 0.15s; } .ds-card:hover { border-color: #cdd5e1; } .ds-card-header { font-size: 17px; font-weight: 700; color: #1f2a3d; margin-bottom: 4px; } .ds-card-body { font-size: 14px; color: #56627a; } .ds-card-expanded { box-shadow: 0 10px 30px rgba(31,42,61,.14); border-color: #cdd5e1; }"
+    },
+    {
+      "name": "Input / Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Full-width text input with soft border. Transparent borders in inline editor mode.",
+      "html": "<label class=\"ds-input-label\">Student Name</label><input class=\"ds-input\" type=\"text\" placeholder=\"Enter name...\">",
+      "css": ".ds-input { width: 100%; border: 1px solid #cdd5e1; border-radius: 9px; padding: 8px 11px; height: 40px; font-family: 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif; font-size: 15px; color: #1f2a3d; background: #fff; box-sizing: border-box; transition: border-color 0.15s, box-shadow 0.15s; } .ds-input:focus { border-color: #2f5bd3; box-shadow: 0 0 0 2px #9db4ee; } .ds-input::placeholder { color: #69748a; } .ds-input-label { display: block; font-size: 13px; font-weight: 600; color: #56627a; margin-bottom: 12px; }"
+    },
+    {
+      "name": "Subject Block",
+      "kind": "chip",
+      "refersTo": "subject-block",
+      "description": "Bold uppercase subject code with pastel background and matching dark ink. Used in timetable cells and lesson lines.",
+      "html": "<span class=\"ds-subject\" style=\"--bg:#c3d7ff;--ink:#1e3f86;\">MATH</span>",
+      "css": ".ds-subject { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .04em; line-height: 1.35; background: var(--bg); color: var(--ink); padding: 3px 8px; border-radius: 6px; text-transform: uppercase; } .ds-subject--neutral { background: #eef1f5; color: #56627a; } .ds-subject-timetable { cursor: pointer; border: none; font: inherit; } .ds-subject-timetable:hover { outline: 2px solid #9db4ee; outline-offset: -2px; } .ds-subject-timetable--today { border: 1.5px solid #2f5bd3; color: #2f5bd3; font-weight: 700; } .ds-subject-timetable--away { opacity: .55; text-decoration: line-through; }"
+    },
+    {
+      "name": "Status Dot",
+      "kind": "custom",
+      "refersTo": "status-dot",
+      "description": "10px circle indicating billing state: outline=todo, half-fill=draft, amber=sent, green=paid, red outline=late.",
+      "html": "<span class=\"ds-dot\" title=\"Paid\"></span>",
+      "css": ".ds-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; border: 2px solid #8b95a7; vertical-align: middle; } .ds-dot--draft { background: linear-gradient(90deg, #2f5bd3 50%, transparent 50%); border-color: transparent; } .ds-dot--sent { background: #e29a2f; border-color: transparent; } .ds-dot--paid { background: #22805a; border-color: transparent; } .ds-dot--late { border-color: #c0352b; border-width: 2px; }"
+    },
+    {
+      "name": "Rail Tab",
+      "kind": "nav",
+      "refersTo": "tab",
+      "description": "Full-width navigation button in the left rail. Active tabs use accent-soft background.",
+      "html": "<button class=\"ds-tab\" aria-current=\"page\">This Month</button>",
+      "css": ".ds-tab { display: flex; align-items: center; width: 100%; border: none; background: transparent; border-radius: 9px; padding: 9px 12px; min-height: 40px; cursor: pointer; font-family: inherit; font-size: 15px; color: #1f2a3d; transition: background-color 0.15s, color 0.15s; } .ds-tab:hover { background: #e8eefc; } .ds-tab[aria-current=\"page\"] { background: #e8eefc; color: #2f5bd3; font-weight: 700; } .ds-tab:focus-visible { outline: 2px solid #9db4ee; outline-offset: 2px; } .ds-tab-icon { margin-right: 12px; } .ds-tab-count { margin-left: auto; font-size: 12px; font-weight: 700; color: #56627a; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Lesson Ledger",
+    "overview": "Cikgu Pay is a tutor's month rendered as a school timetable: a pale subject block on a ruled day grid, refusing the card-stack dashboard with a badge and a blue button on every row. The app runs on Windows (Tauri/WebView2) at approximately 1280–1536 pixels wide, with a left rail, a center editor, and a right-side total/PDF panel. The PDF invoice is a fixed black-and-white A4 document that never inherits the app theme.\n\nThe visual system is calm, functional, and uncluttered. It favours ruled lines over boxes, a single accent colour for action, and subject-block pastels that are immediately readable at a glance. The typeface is the Segoe UI family — native to Windows — rendered at generous line heights for long typing sessions. Dark themes derive from Catppuccin palettes with automatic system-dark detection.",
+    "keyCharacteristics": [
+      "Timetable-first layout: 7-day columns with subject-block coloured cells",
+      "Single blue accent for all action states",
+      "Soft borders and ruled lines instead of card stacks",
+      "Subject blocks: bold, uppercase, pastel backgrounds with matching dark ink",
+      "One status dot ramp for billing states",
+      "Catppuccin dark themes with accent colour swapping",
+      "A4 invoice paper: Arial, black on white, no theme inheritance"
+    ],
+    "rules": [
+      {
+        "name": "The One Accent Rule",
+        "body": "The primary accent is used on ≤10% of any given screen. Its rarity is the point — it should always draw the eye to a single action.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink-on-Pastel Rule",
+        "body": "Subject blocks always pair a pastel background with a dark ink. Never use light ink on a pastel background.",
+        "section": "colors"
+      },
+      {
+        "name": "The Dot Ramp Rule",
+        "body": "Keep the status dot ramp to exactly four states plus outline: outline=to do, amber=sent, green=paid, red outline=late. Never add a fifth state.",
+        "section": "colors"
+      },
+      {
+        "name": "The Segoe Rule",
+        "body": "Segoe UI Variable Text is the canonical face. Never substitute system display faces like Cascadia Code or SF Pro.",
+        "section": "typography"
+      },
+      {
+        "name": "The Paper Rule",
+        "body": ".paper uses Arial, Liberation Sans, or Helvetica at 10.5pt, color #000 on #fff — independent of the app's typeface or theme.",
+        "section": "typography"
+      },
+      {
+        "name": "The Ruled-Line Rule",
+        "body": "The --line bottom border only appears on row hover, never on every cell. Rows stay borderless until the user interacts.",
+        "section": "layout"
+      },
+      {
+        "name": "The Paper Shadow Rule",
+        "body": "The --paper-shadow is the only shadow on the A4 preview. All other cards use --lift or --shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use the cool white ground (#f6f8fb) for the app body and pure white (#fff) for card surfaces. The PDF paper is always white (#fff) with black ink (#000), never themed.",
+      "Do derive all component colours from CSS variables — never paste raw hex values into component styles.",
+      "Do use subject blocks that pair a pastel background with a dark ink (--si token). Never use light ink on a pastel background.",
+      "Do keep the status dot ramp simple: outline = to do, amber = sent, green = paid, red outline = late. Never add a fifth state.",
+      "Do use the accent colour for a single action family: primary buttons, active tabs, focus outlines, and the draft half-dot.",
+      "Do match label font-size (13px, weight 600, muted colour) to input fields (15px, weight 400, full-colour text).",
+      "Do use the timetable grid for the month-at-a-glance: 7-day columns, subject-block coloured cells, and a 38px week-number gutter.",
+      "Do use the --paper-shadow only on the A4 preview; all other cards use --lift or --shadow."
+    ],
+    "donts": [
+      "Don't use the accent colour for body text or headings — its rarity is the point.",
+      "Don't put borders on every lesson row — the --line bottom border only appears on row hover, never on every cell.",
+      "Don't theme the invoice paper — it is fixed black-and-white A4 (Arial at 10.5pt, #000 on #fff), independent of the app theme.",
+      "Don't add a fifth status dot state to the ramp.",
+      "Don't use system display faces (e.g. Cascadia Code, SF Pro) — Segoe UI Variable Text is the canonical face."
+    ]
+  }
+}

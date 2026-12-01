@@ -140,7 +140,7 @@
       fam.members = famMembers(famObj).map(x => x.name + ':' + x.plan);
       fam.tasks = homeTasks().filter(t => /Student [DE]/.test(t.st.name)).map(t => t.st.name);
       const d5 = createDoc(famObj.id, 'end', '2026-06');
-      const addL = (date, topic) => { $('#addLesson').click(); const box = $('#lessonList .box:last-child');
+      const addL = (date, topic) => { $('#addLesson').click(); const box = $('#lessonList .line:last-child');
         for (const [f, v] of [['date', date], ['subject', 'Math'], ['topic', topic]]) type(box.querySelector('[data-f=' + f + ']'), v); };
       ['02', '03', '06', '07'].forEach((dd, i) => addL('2026-06-' + dd, 'Exam revision – all criteria ' + (i + 1)));
       document.querySelector('#kidTabs [data-kid="1"]').click();

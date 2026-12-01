@@ -5,8 +5,9 @@
 Cikgu Pay is a small Windows app for private tutors. It makes monthly invoices and lesson summaries as PDFs, and keeps track of who has paid. (*Cikgu* is Malay for "teacher".)
 
 ## Features
-- **This month** screen: one line per student showing what's due (create the invoice, write the summary, continue a draft) and its status (*Not started*, *Late*, *Draft*, *Sent · not paid*, *Paid*).
-- **Waiting for payment** list with the total owed and a one-click **Mark paid**.
+- **This month** screen: one line per student showing what's due, late ones first, with a small calendar of that month's lessons and one status dot (to do, draft, waiting for payment, paid). This month's students are always listed on the left.
+- **Waiting for payment** and **Paid this month** lists with totals and a one-click **Mark paid**.
+- The invoice editor shows the month as a **timetable**: every lesson is a coloured subject block on its day. Click an empty day to add a lesson on that date. Each lesson is one quiet line (date, subject, topic); the rarely used actions sit behind a ⋯ button.
 - Three billing styles per student:
   - end-of-month invoice with a lesson summary
   - start-of-month invoice for booked slots (filled in from a weekly schedule; slots can be rescheduled)
@@ -14,7 +15,7 @@ Cikgu Pay is a small Windows app for private tutors. It makes monthly invoices a
 - A live A4 preview that matches the PDF exactly. Automatic week numbers, totals, invoice numbers and "last payment received" lines.
 - Checks before saving (RM 0 price, empty account number, lessons without a date or topic), Undo for deletions, and a ready-to-paste WhatsApp message.
 - A short guided tour the first time the app opens, and another the first time an invoice is opened. You can replay them in Settings › Help.
-- Emoji picker (😊 button) in the closing message, note, greeting and WhatsApp message fields. Search it, or browse 6 categories and your recently used emoji. Works offline.
+- Emoji picker (smiley button) in the closing message, note, greeting and WhatsApp message fields. Search it, or browse 6 categories and your recently used emoji. Works offline.
 - Choose where everything is kept (e.g. a Google Drive or OneDrive folder for automatic online backup). The app moves the files for you, checks each one, and tells you if the folder can't be found, for example when a USB drive is unplugged.
 - Brothers and sisters whose parents pay together can share one invoice (Settings › Siblings paid together): a section for each child with their own price, then "Sum to pay" with the combined total. The PDF name joins the children's names, e.g. `Name1_Name2_062026 - Invoice 06`.
 - Everything saves automatically, with a daily backup of the last 30 days. Colour themes include Classic and Catppuccin Latte / Frappé / Macchiato / Mocha.

@@ -22,14 +22,14 @@
 
   // ---------- 1. Lists: items slide in, out, and to new places ----------
   const LISTS = {
-    renderLessons:  { box: () => $('#lessonList'),  sel: ':scope > .box',            items: () => S.draft ? S.draft.lessons : [] },
-    renderSlots:    { box: () => $('#slotList'),    sel: ':scope > .box',            items: () => S.draft ? S.draft.slots : [] },
+    renderLessons:  { box: () => $('#lessonList'),  sel: ':scope > .line',           items: () => S.draft ? S.draft.lessons : [] },
+    renderSlots:    { box: () => $('#slotList'),    sel: ':scope > .line',           items: () => S.draft ? S.draft.slots : [] },
     renderBanks:    { box: () => $('#bankList'),    sel: ':scope > .box',            items: () => S.tutor.banks },
     renderStudents: { box: () => $('#studentList'), sel: ':scope > details.student', items: () => S.students },
-    renderHistory:  { box: () => $('#histList'),    sel: 'tbody > tr',               items: null,  // rows keyed by data-id
-                      extra: el => el.querySelector('.pill')?.textContent },
+    renderHistory:  { box: () => $('#histList'),    sel: 'tbody > tr[data-id]',      items: null,  // rows keyed by data-id
+                      extra: el => el.querySelector('.stl')?.textContent },
     renderTasks:    { box: () => $('#taskList'),    sel: ':scope > .task',           items: null, key: el => el.dataset.key,
-                      extra: el => el.querySelector('.pill')?.textContent },
+                      extra: el => el.querySelector('.stx')?.textContent, popSel: '.st' },
     renderOwed:     { box: () => $('#owedList'),    sel: ':scope > .owe',            items: null },
   };
   // Each rendered element remembers which data item it shows (el.__mk), so the next render can match them up.
@@ -59,7 +59,7 @@
       const r = el.getBoundingClientRect(), dx = prev.rect.left - r.left, dy = prev.rect.top - r.top;
       if (Math.abs(dx) > .5 || Math.abs(dy) > .5)
         el.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }], { duration: T.move, easing: EASE });
-      if (list.extra && prev.extra !== list.extra(el)) pop(el.querySelector('.pill'));
+      if (list.extra && prev.extra !== list.extra(el)) pop(el.querySelector(list.popSel || '.st'));
     }
     before.forEach(({ el, rect }) => exitGhost(el, rect));   // whatever is left was removed
     const h1 = box.getBoundingClientRect().height;
@@ -98,7 +98,7 @@
     const out = originalShowView.apply(this, args);
     const now = document.querySelector('.view:not([hidden])');
     if (now && now.id !== was && window.__ready) {
-      const parts = now.matches('#view-editor') ? [...now.querySelectorAll('.editor > *'), $('#previewWrap')] : [...now.querySelectorAll('.page > *')];
+      const parts = now.matches('#view-editor') ? [...now.querySelectorAll('.editor > *'), ...now.querySelectorAll('.edaside > *')] : [...now.querySelectorAll('.page > *')];
       parts.forEach((el, i) => el.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }],
         { duration: 360, delay: Math.min(i, 6) * 45, easing: EASE, fill: 'backwards' }));
     }
@@ -114,7 +114,7 @@
     shownDoc = S.draft.id;
     if (switching) {
       pageTurn(ghost);
-      $('#docCard .body')?.animate([{ opacity: .35, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: EASE });
+      $('#docCard')?.animate([{ opacity: .35, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: EASE });
     }
     return out;
   };
@@ -213,7 +213,7 @@
     shownTotal = S.draft ? totals(S.draft).grand : null;
     clearTimeout(failsafe);
     root.classList.remove('smooth-intro');
-    [...document.querySelectorAll('.topbar, .view:not([hidden]) .page > *')].forEach((el, i) =>
+    [...document.querySelectorAll('.rail, .view:not([hidden]) .page > *')].forEach((el, i) =>
       el.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }],
         { duration: 460, delay: 40 + Math.min(i, 6) * 70, easing: EASE, fill: 'backwards' }));
   })();
